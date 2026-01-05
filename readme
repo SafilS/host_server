@@ -1,0 +1,117 @@
+🔌 Local Service Discovery Host Server
+
+A lightweight offline service discovery system for LAN / private networks.
+Designed for AI, Voice-to-Text, ESP32, Flutter, and Web consumers running on different devices without hardcoded IPs or cloud dependency.
+
+🚀 What This Solves
+
+Dynamic IP addresses on LAN
+
+Multiple services on different machines
+
+No cloud, no DNS, no guessing IPs
+
+Reliable demo & production behavior
+
+🧠 Architecture Overview
+
+Roles
+
+Host Server
+Central resolver that stores service IPs and ports
+
+Producers
+AI, STT, ESP32 — register themselves and send heartbeat pings
+
+Consumers
+Web frontend, Flutter app — resolve service URLs dynamically
+
+🔁 Runtime Flow
+
+Host server starts
+
+Producers register themselves
+
+Producers periodically ping to stay alive
+
+Consumers resolve services by name
+
+Dead services are automatically removed
+
+📡 Host Server API
+Register a Service
+POST /register
+
+
+Payload
+
+{
+  "name": "STT",
+  "ip": "192.168.1.10",
+  "port": 5000
+}
+
+Ping (Heartbeat)
+POST /ping
+
+
+Payload
+
+{
+  "name": "STT"
+}
+
+Resolve a Service
+GET /resolve/<service_name>
+
+
+Response
+
+{
+  "url": "http://192.168.1.10:5000"
+}
+
+List All Services
+GET /services
+
+
+Returns all currently alive services.
+
+🖥 Web Dashboard
+
+Displays registered services
+
+Shows IP, port, route, and last seen time
+
+Automatically reflects expired services
+
+Access:
+
+http://<HOST_IP>:7000/
+
+📂 Project Structure
+host_server/
+│
+├── host_server.py
+├── registry.json        # auto-generated
+├── requirements.txt
+└── templates/
+    └── index.html
+
+📦 Requirements
+requirements.txt
+flask
+flask-cors
+
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+▶️ Run the Host Server
+python host_server.py
+
+
+Server runs on:
+
+http://0.0.0.0:7000
